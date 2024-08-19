@@ -16,8 +16,6 @@
 ![Screenshot 2024-08-19 132413](https://github.com/user-attachments/assets/8c4ec323-b48c-4867-b9a8-b8aec1d28373)
 
 
-* We discovered that to transfer data between two ec2 instances, we need to have the private key of the receiving instance. So, each server will need to store the private key (which all servers share)
-
 ## Validation/proper authentication
 
 
@@ -30,3 +28,5 @@ The only authentication involved in our project is used when someone attempts to
 Successful transfer of data (the “kysenandmalachaico_secretRecipe” file) between our Web Server and Data Server (the code used to do this is highlighted in the figure)
 
 <img width="1512" alt="File transfer SS" src="https://github.com/user-attachments/assets/7f7a9a6b-d135-489e-a5f2-b5ef635a443a">
+
+* Note: We discovered that to transfer data between two ec2 instances, we need to have the private key of the receiving instance. So, each server will need to store the private key (which all servers share)
