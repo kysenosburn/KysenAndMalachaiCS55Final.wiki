@@ -34,11 +34,7 @@ You will create four types of EC2 servers: web servers, user data storage server
 First, to set up a web server, access your AWS account and navigate to the EC2 Dashboard. Launch an instance. It may be helpful to give it a name that identifies it as the web server.  Select Amazon Linux as your AMI (Fig. 1.1), as we will be utilizing the LAMP stack to create our web server. 
 
 
-
-<p id="gdcalert1" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image1.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert2">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image1.png "image_tooltip")
+![Screenshot 2024-08-18 170710](https://github.com/user-attachments/assets/05ea8c9b-9298-4f4b-ac0a-a32adb9953c5)
 
 
 _Fig. 1.1_
