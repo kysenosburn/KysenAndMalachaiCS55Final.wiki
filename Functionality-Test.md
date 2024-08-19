@@ -22,8 +22,6 @@ Screenshots showing the services are running
 
 Screenshot showing successful transfer of data between systems
 
-![Screenshot 2024-08-19 132413](https://github.com/user-attachments/assets/8c4ec323-b48c-4867-b9a8-b8aec1d28373)
-
 
 * We discovered that to transfer data between two ec2 instances, we need to have the private key of the receiving instance. So, each server will need to store the private key (which all servers share)
 
