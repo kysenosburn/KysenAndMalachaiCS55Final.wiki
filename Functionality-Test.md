@@ -1,22 +1,18 @@
-Screenshots showing the services are running 
+## Screenshots showing that services are running
 
-
+### VPC
 ![Screenshot 2024-08-19 131747](https://github.com/user-attachments/assets/03853eb7-7a07-4373-890c-bfa691df6dc3)
 
-
-
-
+### EC2 Instances
 ![Screenshot 2024-08-19 132120](https://github.com/user-attachments/assets/374c59d2-1b90-4454-9b21-f5828f44d477)
 
-
+### ELB
 ![Screenshot 2024-08-19 132218](https://github.com/user-attachments/assets/9f54ffd1-671c-4227-8b5d-5d23137b1018)
 
-
-
+### S3 Buckets
 ![Screenshot 2024-08-19 132345](https://github.com/user-attachments/assets/87126dbf-5e1d-458e-8aa8-fe7b35801cf2)
 
-
-
+### S3 Glacier (Vault)
 ![Screenshot 2024-08-19 132413](https://github.com/user-attachments/assets/8c4ec323-b48c-4867-b9a8-b8aec1d28373)
 
 
