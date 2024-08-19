@@ -22,7 +22,7 @@ From there:
 
 Click on “Create VPC” when you’re done with the configuration process
 
-**Our VPC setup **
+__Our VPC setup__
 
 For our system, we created a VPC with the “VPC and more” option enabled and with the default configuration settings 
 
