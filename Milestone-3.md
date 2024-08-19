@@ -42,11 +42,8 @@ _Fig. 1.1_
 You will need to ensure that your EC2 instances are connected to the VPC that you created in the last section. To do this, locate the **Network settings** section and click “edit” in the top right corner (Fig. 1.2)
 
 
+![Design](https://github.com/user-attachments/assets/d5088c66-9249-460c-9699-d6a5a2cf1016)
 
-<p id="gdcalert2" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image2.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert3">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image2.png "image_tooltip")
 
 
 _Fig. 1.2_
@@ -58,11 +55,7 @@ You will need to select a key-pair to be able to log in to the instance. Use you
 Since this instance will be used as your web server, ensure that you allow HTTP and HTTPS traffic, as shown in Fig. 1.3
 
 
-
-<p id="gdcalert3" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image3.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert4">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image3.png "image_tooltip")
+![Screenshot 2024-08-18 170710](https://github.com/user-attachments/assets/d7d11c6d-5300-4697-9247-ae716296a5d4)
 
 
 _Fig 1.3_
