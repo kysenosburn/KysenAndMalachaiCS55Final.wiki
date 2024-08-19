@@ -212,22 +212,12 @@ From there:
 For our system, we would set up Cloudfront using mostly the default settings, with the only changes being that we enabled the Origin Shield and enabled the WAF (enable security protection toggle) and also toggled monitor mode as on
 
 
-
-<p id="gdcalert8" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image8.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert9">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image8.png "image_tooltip")
-
+<img width="688" alt="Enable Origin Shield SS" src="https://github.com/user-attachments/assets/a66853d0-2d3d-44ff-bdc0-6f257d71c3ba">
 
 _Fig 3.1 - Enabling the Origin Shield_
 
 
-
-<p id="gdcalert9" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image9.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert10">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image9.png "image_tooltip")
-
+<img width="794" alt="Enable WAF SS" src="https://github.com/user-attachments/assets/0ee1435a-91a2-451a-bde1-b41f39d6e192">
 
 _Fig 3.2 - Enabling the Web Application Firewall (WAF); Enabling security protections during Cloudfront setup _
 
