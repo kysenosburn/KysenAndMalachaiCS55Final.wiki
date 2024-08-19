@@ -1,47 +1,28 @@
 Screenshots showing the services are running 
 
 
-
-<p id="gdcalert1" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image1.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert2">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image1.png "image_tooltip")
+![Screenshot 2024-08-19 131747](https://github.com/user-attachments/assets/03853eb7-7a07-4373-890c-bfa691df6dc3)
 
 
 
 
-<p id="gdcalert2" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image2.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert3">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
+![Screenshot 2024-08-19 132120](https://github.com/user-attachments/assets/374c59d2-1b90-4454-9b21-f5828f44d477)
 
 
-![alt_text](images/image2.png "image_tooltip")
-
-
-
-
-<p id="gdcalert3" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image3.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert4">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image3.png "image_tooltip")
+![Screenshot 2024-08-19 132218](https://github.com/user-attachments/assets/9f54ffd1-671c-4227-8b5d-5d23137b1018)
 
 
 
-
-<p id="gdcalert4" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image4.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert5">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image4.png "image_tooltip")
+![Screenshot 2024-08-19 132345](https://github.com/user-attachments/assets/87126dbf-5e1d-458e-8aa8-fe7b35801cf2)
 
 
 
-
-<p id="gdcalert5" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image5.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert6">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image5.png "image_tooltip")
+![Screenshot 2024-08-19 132413](https://github.com/user-attachments/assets/8c4ec323-b48c-4867-b9a8-b8aec1d28373)
 
 
 Screenshot showing successful transfer of data between systems
 
+![Screenshot 2024-08-19 132413](https://github.com/user-attachments/assets/8c4ec323-b48c-4867-b9a8-b8aec1d28373)
 
 
 * We discovered that to transfer data between two ec2 instances, we need to have the private key of the receiving instance. So, each server will need to store the private key (which all servers share)
@@ -59,5 +40,4 @@ _Figure 5.1 - Successful transfer of data (the “kysenandmalachaico_secretRecip
 
 ![alt_text](images/image7.png "image_tooltip")
 
-
-(not very relevant to our project)
+The only authentication involved in our project is used when someone attempts to SSH into the servers. The only people with access to the SSH key will be the employees of our company that need to access the servers. 
