@@ -75,11 +75,8 @@ Our paradigm defines three types of backend servers: one to store user data, one
 In your EC2 Dashboard, there is a list of settings on the leftmost side of the screen. Click on the setting titled Load Balancers, shown in Fig. 2.1
 
 
+![Design](https://github.com/user-attachments/assets/b7dce8b9-226a-45a9-a751-ce431342dcc5)
 
-<p id="gdcalert4" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image4.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert5">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image4.png "image_tooltip")
 
 
 _Fig. 2.1_
@@ -88,10 +85,7 @@ From here, there will be an orange button in the top right labeled “Create Loa
 
 
 
-<p id="gdcalert5" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image5.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert6">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image5.png "image_tooltip")
+![Screenshot 2024-08-18 173328](https://github.com/user-attachments/assets/b18ec832-a647-48d4-99e8-f78656c31ce7)
 
 
 _Fig. 2.2_
@@ -103,11 +97,7 @@ In the **Security Groups **section, select a security group that you are comfort
 In the section titled **Listeners and routing**, you must select a target group. Select the option to create a target group. You should now see a screen similar to Fig. 2.3
 
 
-
-<p id="gdcalert6" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image6.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert7">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image6.png "image_tooltip")
+![Screenshot 2024-08-18 174344](https://github.com/user-attachments/assets/44833d80-7aef-4361-a0ee-0bf384a6348f)
 
 
 _Fig. 2.3_
@@ -116,10 +106,7 @@ Select Instances as your target type, as your target group will include the EC2 
 
 
 
-<p id="gdcalert7" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image7.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert8">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
-
-
-![alt_text](images/image7.png "image_tooltip")
+![Screenshot 2024-08-18 174820](https://github.com/user-attachments/assets/4413d647-b3ce-4523-80c2-ba678b9eed14)
 
 
 _Fig. 2.4_
