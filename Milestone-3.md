@@ -90,7 +90,7 @@ From here, there will be an orange button in the top right labeled “Create Loa
 
 _Fig. 2.2_
 
-In the **Network Mapping **section, you will need to select two Availability Zones. Unless you are subject to laws governing the physical location of your data, you can choose your Availability Zones arbitrarily. 
+In the **Network Mapping**section, you will need to select two Availability Zones. Unless you are subject to laws governing the physical location of your data, you can choose your Availability Zones arbitrarily. 
 
 In the **Security Groups **section, select a security group that you are comfortable with using. For a simple setup, select the default option. 
 
