@@ -24,10 +24,8 @@ Screenshots showing the services are running
 
 ## Validation/proper authentication
 
-<p id="gdcalert7" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image7.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert8">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
 
-
-![alt_text](images/image7.png "image_tooltip")
+![Screenshot 2024-08-19 133141](https://github.com/user-attachments/assets/d14b8be6-b340-4c64-a0d1-ff38334a596b)
 
 The only authentication involved in our project is used when someone attempts to SSH into the servers. The only people with access to the SSH key will be the employees of our company that need to access the servers. 
 
