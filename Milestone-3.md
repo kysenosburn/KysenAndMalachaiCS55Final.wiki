@@ -42,7 +42,8 @@ _Fig. 1.1_
 You will need to ensure that your EC2 instances are connected to the VPC that you created in the last section. To do this, locate the **Network settings** section and click “edit” in the top right corner (Fig. 1.2)
 
 
-![Design](https://github.com/user-attachments/assets/d5088c66-9249-460c-9699-d6a5a2cf1016)
+
+![Design 1](https://github.com/user-attachments/assets/b85c2556-2b74-4160-9439-d57ad8249b4c)
 
 
 
