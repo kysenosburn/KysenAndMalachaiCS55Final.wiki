@@ -22,9 +22,7 @@ Screenshots showing the services are running
 
 * We discovered that to transfer data between two ec2 instances, we need to have the private key of the receiving instance. So, each server will need to store the private key (which all servers share)
 
-Screenshots showing validation/proper authentication
-
-
+###Screenshots showing validation/proper authentication###
 
 <p id="gdcalert7" ><span style="color: red; font-weight: bold">>>>>>  gd2md-html alert: inline image link here (to images/image7.png). Store image on your image server and adjust path/filename/extension if necessary. </span><br>(<a href="#">Back to top</a>)(<a href="#gdcalert8">Next alert</a>)<br><span style="color: red; font-weight: bold">>>>>> </span></p>
 
@@ -34,7 +32,6 @@ Screenshots showing validation/proper authentication
 The only authentication involved in our project is used when someone attempts to SSH into the servers. The only people with access to the SSH key will be the employees of our company that need to access the servers. 
 
 
-
-***Successful transfer of data (the “kysenandmalachaico_secretRecipe” file) between our Web Server and Data Server (the code used to do this is highlighted in the figure)***
+###Successful transfer of data (the “kysenandmalachaico_secretRecipe” file) between our Web Server and Data Server (the code used to do this is highlighted in the figure)###
 
 <img width="1512" alt="File transfer SS" src="https://github.com/user-attachments/assets/7f7a9a6b-d135-489e-a5f2-b5ef635a443a">
