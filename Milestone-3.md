@@ -90,9 +90,9 @@ From here, there will be an orange button in the top right labeled “Create Loa
 
 _Fig. 2.2_
 
-In the **Network Mapping**section, you will need to select two Availability Zones. Unless you are subject to laws governing the physical location of your data, you can choose your Availability Zones arbitrarily. 
+In the **Network Mapping** section, you will need to select two Availability Zones. Unless you are subject to laws governing the physical location of your data, you can choose your Availability Zones arbitrarily. 
 
-In the **Security Groups **section, select a security group that you are comfortable with using. For a simple setup, select the default option. 
+In the **Security Groups** section, select a security group that you are comfortable with using. For a simple setup, select the default option. 
 
 In the section titled **Listeners and routing**, you must select a target group. Select the option to create a target group. You should now see a screen similar to Fig. 2.3
 
@@ -113,14 +113,14 @@ _Fig. 2.4_
 
 Then, select “Include as pending below”. This should bring those instances down to the “Review targets” section, where you can select “Create target group”. 
 
-Now that your target group is created, return to the Application Load Balancer creation page. Select this target group in the **Listeners and routing **section. 
+Now that your target group is created, return to the Application Load Balancer creation page. Select this target group in the **Listeners and routing** section. 
 
 Scrolling down, you will see an option to integrate AWS Web Application Firewall. Enable this for extra security in your web infrastructure. Finally, click “Create load balancer” at the bottom of the page. 
 
 
 ## Setting up S3 Buckets
 
-**General Setup for S3:  **
+**General Setup for S3:**
 
 To create S3 buckets, login to your AWS console. Then from home, navigate to the S3 page under “services”. Click on “Create Bucket”. 
 
@@ -142,7 +142,7 @@ From there:
 
 Once the settings are to your liking, click on “Create Bucket” again to finish.
 
-**S3 Bucket for user data **
+**S3 Bucket for user data**
 
 For our S3 bucket made for storing user data, we used the default settings and permissions 
 
@@ -150,7 +150,7 @@ For our S3 bucket made for storing user data, we used the default settings and p
 
 For our S3 bucket made for storing website content, we also used the default settings and permissions 
 
-**General Setup for S3 Glacier:  **
+**General Setup for S3 Glacier:**
 
 To set up S3 Glacier, login to your AWS console and navigate to the S3 Glacier page under “services”. From there, click on “Create vault”. You’ll then be prompted to name your Glacier and can enable or disable notifications for when events such as archive or inventory retrievals are completed. 
 
@@ -177,7 +177,7 @@ For our S3 Glacier Storage for archived data, we used the default settings
 * Specify the number of days after object creation until it will transition (ie "30" for a 30-day transition).
 * Click “Create rule” to activate your new lifecycle policy.
 
-**Our Lifecycle Rule Setup: **
+**Our Lifecycle Rule Setup:**
 
 For our Lifecycle Rule Setup, we followed the general guidelines provided above and opted to name our Lifecycle Rule as “S3 Transfer Rule” and set our transition period to 30 days
 
