@@ -8,6 +8,7 @@ Create a VPC subnet for secure internal communication, including web server and 
 Encrypt data moving between web server and backend
 
 **2. S3 Bucket Setup**
+
 Create two S3 Standard Buckets
 One for user data and dynamic content
 One for static website content
