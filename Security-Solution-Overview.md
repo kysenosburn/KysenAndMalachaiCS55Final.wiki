@@ -1,1 +1,22 @@
-test
+- **IPS/IDS (Snort):**  
+  Implement Snort to monitor and analyze traffic in real-time, preventing and alerting on potential intrusions. This solution will be placed at the network’s edge, analyzing incoming packets before they reach internal systems.
+
+- **WAF (Web Application Firewall):**  
+  Deploy AWS WAF to protect the web server from common threats like SQL injection, XSS, and other web exploits. This layer will filter and monitor HTTP requests, blocking malicious traffic before it impacts the application.
+
+- **Cloudflare:**  
+  Utilize Cloudflare to enhance both the security and performance of web content delivery. Cloudflare’s built-in DDoS protection, WAF, and SSL/TLS encryption will secure the web servers and S3 buckets.
+
+- **VPC (Virtual Private Cloud):**  
+  Design a secure VPC to isolate resources, using subnets, security groups, and network ACLs to control traffic. Ensure all instances within the VPC follow the principle of least privilege.
+
+- **S3 Buckets:**  
+  Secure S3 Buckets with appropriate IAM policies, encryption (both in-transit and at-rest), and bucket policies. Implement lifecycle rules for data archiving in Glacier.
+
+- **Encryption:**  
+  Implement server-side encryption for data at rest and use SSL/TLS for data in transit across all layers of the architecture.
+
+- **Security Workflow:**  
+  - **User Request Flow:** Users access the web application through CloudFront, which forwards requests to the WAF for inspection. Clean traffic proceeds to the web server, while IPS/IDS monitors for intrusions.
+  - **Data Handling:** Secure data flow between the application servers and S3 buckets using encryption and access control. Archived data is securely stored in Glacier with controlled access.
+  - **Monitoring and Alerts:** Continuous monitoring is in place through Snort and AWS CloudWatch, with alerts configured for any suspicious activity.
