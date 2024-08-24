@@ -20,6 +20,3 @@
 
 - **Cloudflare DDoS Protection**: Explore Cloudflare’s DDoS protection services and their approach to mitigating DDoS attacks.  
   [Cloudflare DDoS Protection](https://www.cloudflare.com/ddos/)
-
-- **Best Practices to Prevent DDoS Attacks (Indusface)**: Read about best practices and strategies to prevent DDoS attacks on web applications.  
-  [Indusface Best Practices to Prevent DDoS Attacks](https://www.indusface.com/blog/best-practices-prevent-ddos-attacks/)
