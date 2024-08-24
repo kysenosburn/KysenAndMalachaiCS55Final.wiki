@@ -1,11 +1,3 @@
-+ https://aws.amazon.com/shield/ddos-attack-protection/
-+ https://www.cloudflare.com/th-th/ddos/
-+ https://learn.microsoft.com/en-us/azure/web-application-firewall/shared/application-ddos-protection
-+ https://www.indusface.com/blog/best-practices-to-prevent-ddos-attacks/
-+ https://www.indusface.com/blog/best-practices-to-prevent-ddos-attacks/
-+ https://www.imperva.com/learn/ddos/how-to-stop-ddos-attacks/
-
-
 ## Key Resources
 
 - **AWS Security Best Practices**: Utilize AWS’s official documentation and whitepapers on security best practices, particularly focusing on network security, encryption, and compliance.  
@@ -28,9 +20,6 @@
 
 - **Cloudflare DDoS Protection**: Explore Cloudflare’s DDoS protection services and their approach to mitigating DDoS attacks.  
   [Cloudflare DDoS Protection](https://www.cloudflare.com/ddos/)
-
-- **Azure DDoS Protection**: Learn about Microsoft Azure’s DDoS protection services integrated with the Azure Web Application Firewall.  
-  [Azure DDoS Protection](https://azure.microsoft.com/en-us/services/ddos-protection/)
 
 - **Best Practices to Prevent DDoS Attacks (Indusface)**: Read about best practices and strategies to prevent DDoS attacks on web applications.  
   [Indusface Best Practices to Prevent DDoS Attacks](https://www.indusface.com/blog/best-practices-prevent-ddos-attacks/)
