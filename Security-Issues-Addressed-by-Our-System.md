@@ -1,4 +1,4 @@
-- **Security issues addressed:**  
+**Security issues addressed:**  
   Our solution is built to tackle DDoS attacks as well as other common cybersecurity exploits such as SQL injections, cross-site scripting, unwanted access, web shells, and Man-in-the-Middle attacks.
 
   For some additional context, find explanations and short examples of the exploits listed below:
