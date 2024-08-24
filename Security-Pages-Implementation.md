@@ -1,15 +1,15 @@
-**IDS/IPS (Snort)**
+**IDS/IPS (Snort):**
 
-**WAF**
+**WAF:**
 
-**Cloudflare**
+**Cloudflare:**
 
-**VPC (Virtual Private CLoud)**
+**VPC (Virtual Private CLoud):**
 
-**S3 Buckets**
+**S3 Buckets:**
 
-**SSL**
+**SSL:**
 
-**TLS**
+**TLS:**
 
 
