@@ -4,12 +4,10 @@ https://drive.google.com/file/d/1HPZDljJWyK3Arr-CuSjkvMagjGqNM-3L/view?usp=shari
 
 
 **1. VPC Setup**
-
 Create a VPC subnet for secure internal communication, including web server and backend servers
 Encrypt data moving between web server and backend
 
 **2. S3 Bucket Setup**
-
 Create two S3 Standard Buckets
 One for user data and dynamic content
 One for static website content
@@ -17,7 +15,6 @@ Create a S3 Glacier Bucket for storing archived data and web content
 S3 Buckets use Cloud Service managed keys
 
 **3. EC2 Instance Setup**
-
 Create an EC2 Linux instance with Apache downloaded to serve as the web server
 Create security group for web server
 Take any IP address, but restrict to port 80, and restrict SSH port to 22
@@ -26,20 +23,16 @@ Create a strict security group for backend servers
 Only allow IP addresses of dedicated IT computers. SSH keys live on those IT computers
 
 **4. Elastic Load Balancer (ELB) Setup**
-
 Configure ELB settings to route different kinds of traffic to respective servers
 
 **5. Web Application Firewall (WAF) Setup**
-
 Start WAF and add web server’s IP address to list
 
 **6. Intrusion Prevention System (IPS) and Intrusion Detection System (IDS) Setup**
-
 Use Snort as both and IPS and IDS for our web server’s traffic
 Run from dedicated security server on backend
 Configure network interfaces to capture traffic.
 Ensure Snort can process packets from the desired network segments.
 
 **7. CloudFront Setup**
-
 Connect CloudFront services to web server, preventing web server bandwidth from being overwhelmed
