@@ -23,6 +23,3 @@
 
 - **Best Practices to Prevent DDoS Attacks (Indusface)**: Read about best practices and strategies to prevent DDoS attacks on web applications.  
   [Indusface Best Practices to Prevent DDoS Attacks](https://www.indusface.com/blog/best-practices-prevent-ddos-attacks/)
-
-- **How to Stop DDoS Attacks (Imperva)**: Gain insights into various techniques and tools to stop DDoS attacks, as provided by Imperva.  
-  [Imperva DDoS Protection](https://www.imperva.com/learn/application-security/ddos-protection/)
