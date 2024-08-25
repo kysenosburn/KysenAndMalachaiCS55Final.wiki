@@ -1,19 +1,10 @@
-### Instruction Set for Setting Up and Testing Snort as an IDS and IPS on an AWS Instance
-
-#### **Step 1: Launch and Prepare the Ubuntu EC2 Instance**
-
-1. **Launch an Ubuntu EC2 Instance:**
-   - **Instance Name:** Include `IDS` in the name to signify its purpose.
-   - **Storage:** Increase the storage capacity from 8GB to 30GB.
-   - **Key Assignment:** Ensure you assign your SSH key so you can access the instance via SSH.
-
-2. **SSH into Your Instance:**
+1. **SSH into Your Instance:**
    - Use the following command (replace `yourkey.pem` and `public-ip-server` with your actual key and server IP):
      ```bash
      ssh -i yourkey.pem ubuntu@public-ip-server
      ```
 
-3. **Install and Start Required Services:**
+2. **Install and Start Required Services:**
    - **Apache:**
      ```bash
      sudo apt update
@@ -31,13 +22,13 @@
      sudo systemctl status vsftpd
      ```
 
-4. **Security Group Configuration:**
+3. **Security Group Configuration:**
    - Update the security group associated with your instance to include the following Inbound Rules:
      - **ICMPv4:** Allow all from `0.0.0.0/0`.
      - **HTTP:** Allow all (if not already allowed).
      - **Custom TCP (Port 21):** Allow all.
 
-5. **Document AWS Information:**
+4. **Document AWS Information:**
    - **Subnet ID and IPv4 CIDR:** Note these from your instance details.
    - **Private and Public IP Addresses:** Document both for use in configuration and rules.
 
