@@ -31,6 +31,6 @@ Successful transfer of data (the “kysenandmalachaico_secretRecipe” file) bet
 
 * Note: We discovered that to transfer data between two ec2 instances, we need to have the private key of the receiving instance. So, each server will need to store the private key (which all servers share)
 
-## Snort IDS Detecting Suspicious Activity 
+### Snort IDS Detecting Suspicious Activity 
 
-## Snort IPS Blocking Suspicious Activity
+### Snort IPS Blocking Suspicious Activity
