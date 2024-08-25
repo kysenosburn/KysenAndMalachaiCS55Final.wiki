@@ -42,7 +42,7 @@ The primary objective of this project is to design and implement a secure web in
 **Scenario 3: Secure Data Lifecycle Management**
    - As user data ages, it is automatically transitioned from an S3 bucket to Glacier storage based on lifecycle rules. This process ensures data is archived securely and cost-effectively, while still being retrievable when needed.
 
-### Example Implementation
+### Example Code Snippets
 
 ```bash
 # Sample command to create a secure VPC in AWS
