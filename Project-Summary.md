@@ -12,8 +12,8 @@ The primary objective of this project is to design and implement a secure web in
      We implemented Snort to monitor and analyze network traffic in real-time, preventing potential intrusions before they impact the web server. Snort acts as both IPS and IDS, ensuring any suspicious activity is blocked and reported.
    - **Web Application Firewall (WAF):**  
      AWS WAF is used to protect the web server from SQL injection, Cross-Site Scripting (XSS), and other common web exploits. This firewall filters and monitors HTTP requests, blocking malicious traffic before it reaches the application.
-   - **DDoS Protection with Cloudflare:**  
-     Cloudflare is integrated to enhance security and performance through its DDoS protection services, which prevent overwhelming traffic from reaching the web server.
+   - **DDoS Protection with CloudFront:**  
+     CloudFront is integrated to enhance security and performance through its DDoS protection services, which prevent overwhelming traffic from reaching the web server.
 
 2. **Secure Data Management:**
    - **S3 Buckets and Glacier Storage:**  
@@ -28,13 +28,13 @@ The primary objective of this project is to design and implement a secure web in
    - An Elastic Load Balancer is set up to distribute incoming traffic across multiple EC2 instances, ensuring high availability and reliability of the web application. This component also integrates with AWS WAF to provide an additional layer of security.
 
 5. **Comprehensive Monitoring:**
-   - **AWS CloudWatch and Snort Monitoring:**  
-     Continuous monitoring is implemented through AWS CloudWatch and Snort, with alerts configured for any suspicious activity, ensuring real-time response to potential threats.
+   - **AWS CloudFront and Snort Monitoring:**  
+     Continuous monitoring is implemented through AWS CloudFront and Snort, with alerts configured for any suspicious activity, ensuring real-time response to potential threats.
 
 ### Use Cases
 
 1. **Scenario 1: Defending Against a DDoS Attack**
-   - In this scenario, an attacker attempts to overwhelm the web server with a high volume of HTTP requests. Cloudflare detects and mitigates the DDoS attack, while the ELB distributes legitimate traffic across EC2 instances, maintaining service availability.
+   - In this scenario, an attacker attempts to overwhelm the web server with a high volume of HTTP requests. CloudFlare detects and mitigates the DDoS attack, while the ELB distributes legitimate traffic across EC2 instances, maintaining service availability.
 
 2. **Scenario 2: Protecting Against SQL Injection**
    - An attacker tries to exploit a SQL injection vulnerability by inserting malicious code into a login form. AWS WAF intercepts and blocks the malicious request, preventing unauthorized access to the application’s database.
@@ -52,15 +52,9 @@ aws ec2 create-vpc --cidr-block 10.0.0.0/16 --region us-west-2
 alert icmp any any -> any any (msg:"ICMP test detected"; sid:1000001; rev:1;)
 ```
 
-### Screenshots
+### Relevant Screenshots
 
 1. **VPC Configuration:**
-   ![VPC Setup Screenshot](link-to-vpc-screenshot)
 
 2. **AWS WAF Rule Setup:**
-   ![WAF Rule Setup Screenshot](link-to-waf-screenshot)
 
-3. **CloudWatch Monitoring:**
-   ![CloudWatch Monitoring Screenshot](link-to-cloudwatch-screenshot)
-
-This project provides a robust, scalable, and secure solution for medium-sized businesses to protect their web infrastructure from modern cyber threats. The integration of AWS services ensures that the system remains resilient, secure, and performant, offering peace of mind to businesses concerned about the safety of their online operations.
