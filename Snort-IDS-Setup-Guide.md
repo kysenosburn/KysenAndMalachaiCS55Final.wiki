@@ -1,14 +1,9 @@
 ### Instruction Set: Adding Snort to an AWS EC2 Instance as an IDS
 
-#### 1. **Pre-Lab Setup**
-   1.1 **Launch an Ubuntu EC2 Instance:**
-   - Create a new Ubuntu EC2 instance.
-   - Ensure you assign your key pair for SSH access.
-
-   1.2 **Set Up the Instance:**
+   1.1 **Set Up the Instance:**
    - SSH into your instance using the command:
      ```bash
-     ssh -i yourkey.pem ubuntu@<Public-IP-Server>
+     ssh -i yourkey.pem server_type@<Server-Public-IP>
      ```
    - Install Apache and VSFTPD:
      ```bash
@@ -23,7 +18,7 @@
      sudo systemctl status vsftpd
      ```
 
-   1.3 **Configure Security Groups:**
+   1.2 **Configure Security Groups:**
    - Update the security group with the following inbound rules:
      - Allow all ICMPv4 from any (0.0.0.0/0).
      - Allow all HTTP traffic from any.
