@@ -120,166 +120,100 @@
 
 ## How to Configure Snort as an IPS
 
-## Prerequisites: 
+### Step 1: Prepare Your Network for Snort IPS Mode
 
- **Switch to Snort Directory:**
-   - Ensure you are in the Snort configuration directory:
+1. **Enable NFQUEUE Support:**
+   - Snort 2.9.20 uses Netfilter’s NFQUEUE to interact with network traffic in IPS mode. Set up iptables rules to route traffic through NFQUEUE:
      ```bash
-     cd /etc/snort
+     sudo iptables -I INPUT -j NFQUEUE --queue-num 0
+     sudo iptables -I OUTPUT -j NFQUEUE --queue-num 0
+     sudo iptables -I FORWARD -j NFQUEUE --queue-num 0
      ```
-To download the default configuration files for Snort directly from your terminal, you can follow these steps:
+   - These rules ensure that all incoming, outgoing, and forwarded packets are sent to the NFQUEUE for Snort to process.
 
-### Identify Your Snort Version
+### Step 2: Configure Snort for IPS Mode
 
-1. **Check the Installed Snort Version:**
-   - First, find out which version of Snort is installed on your system:
+1. **Edit the Snort Configuration File (`snort.conf`):**
+   - Open the Snort configuration file using a text editor:
      ```bash
-     snort -V
+     sudo nano /etc/snort/snort.conf
      ```
-   - This will output the version number, which you will need to download the correct configuration files.
-
-### Download the Default Configuration Files
-
-1. **Download Configuration Files from the Snort Website:**
-   - Visit the Snort website using `wget` or `curl` to download the configuration files. You'll need to know the correct URL for your Snort version.
-   - For Snort 2.x:
-     ```bash
-     wget https://www.snort.org/downloads/snort/snort-2.9.x.x.tar.gz
-     ```
-   - For Snort 3.x:
-     ```bash
-     wget https://www.snort.org/downloads/snort/snort-3.x.x.tar.gz
-     ```
-   - Replace `x.x.x` with your specific Snort version.
-
-2. **Extract the Configuration Files:**
-   - Once the tarball is downloaded, extract it to access the configuration files:
-     ```bash
-     tar -xzf snort-2.9.x.x.tar.gz
-     ```
-   - Navigate to the extracted directory:
-     ```bash
-     cd snort-2.9.x.x/etc/
-     ```
-
-3. **Copy the Configuration Files:**
-   - Copy the necessary configuration files to the appropriate directory, such as `/usr/local/etc/snort/`:
-     ```bash
-     sudo mkdir -p /usr/local/etc/snort
-     sudo cp * /usr/local/etc/snort/
-     ```
-
-### Verify and Edit the Configuration Files
-
-1. **Edit the `snort.lua` or `snort.conf` File:**
-   - Use a text editor like nano to edit the configuration file as needed:
-     ```bash
-     sudo nano /usr/local/etc/snort/snort.conf  # or snort.lua for Snort 3.x
-     ```
-
-2. **Validate the Configuration:**
-   - Once the configuration file is set up, validate the setup with:
-     ```bash
-     snort -c /usr/local/etc/snort/snort.conf
-     ```
-
-By following these steps, you can download, extract, and configure the Snort default configuration files directly from your terminal.
-
-#### **Step 1: Enable Decoder and Inspector Alerts**
-
-1. **Edit the `snort.lua` Configuration File:**
-   - Open the `snort.lua` file using nano:
-     ```bash
-     sudo nano /usr/local/etc/snort/snort.lua
-     ```
-   - Locate the `ips` section at around line 182. Uncomment the `enable_builtin_rules=true` line and enable your local rules by modifying the `ips` section as follows:
-     ```lua
-     ips =
-     {
-         -- use this to enable decoder and inspector alerts
-         enable_builtin_rules = true,
-         include = RULE_PATH .. "/local.rules",
-         -- use include for rules files; be sure to set your path
-         -- note that rules files can include other rules files
-         -- (see also related path vars at the top of snort_defaults.lua)
-         variables = default_variables
-     }
-     ```
-
+   - Ensure that Snort is set up to operate in inline mode. Specifically, make sure the following directives are set:
+     - **For `ipvar HOME_NET` and `EXTERNAL_NET`:** Set these variables to the appropriate network ranges. `HOME_NET` should be your protected network (e.g., `any` or your local subnet), and `EXTERNAL_NET` should be everything else (e.g., `!HOME_NET`):
+       ```bash
+       ipvar HOME_NET any
+       ipvar EXTERNAL_NET !$HOME_NET
+       ```
+     - **Enable Inline Mode:** Ensure Snort is configured to process packets inline:
+       ```bash
+       config policy_mode:inline
+       ```
+     - **Include Rules:** Ensure you are including the necessary rules for IPS operation:
+       ```bash
+       include $RULE_PATH/local.rules
+       include $RULE_PATH/community.rules
+       ```
+   
 2. **Save and Exit:**
-   - After making the changes, save the file and exit nano.
+   - After making these changes, save the file and exit nano.
 
-#### **Step 2: Verify Snort Configuration**
-
-1. **Validate the Configuration:**
-   - Run the following command to verify that the `snort.lua` configuration is correct:
-     ```bash
-     snort -c /usr/local/etc/snort/snort.lua
-     ```
-
-#### **Step 3: Run Snort in IPS Mode**
+### Step 3: Run Snort in IPS Mode
 
 1. **Start Snort in IPS Mode:**
-   - Use the following command to start Snort as an IPS:
+   - Run Snort with the necessary flags for IPS:
      ```bash
-     sudo snort -c /usr/local/etc/snort/snort.lua -i ens18 -A alert_fast -s 65535 -k none
+     sudo snort -Q --daq nfq --daq-mode inline -c /etc/snort/snort.conf -i <interface_name>
      ```
-   - The `-i ens18` specifies the network interface to listen on. Replace `ens18` with your actual interface name if different.
+   - Here’s what the options mean:
+     - `-Q` puts Snort in inline mode.
+     - `--daq nfq` specifies that Snort should use NFQUEUE as the DAQ module.
+     - `--daq-mode inline` ensures Snort processes packets inline as an IPS.
+     - `-c /etc/snort/snort.conf` tells Snort to use your configuration file.
+     - `-i <interface_name>` specifies the network interface to listen on (replace `<interface_name>` with your actual interface, like `eth0` or `ens18`).
 
-2. **Test the Setup:**
-   - Ping the Snort interface from another computer. If everything is set up correctly, Snort should generate alerts, which will be displayed on the console.
+### Step 4: Test and Monitor Snort IPS
 
-#### **Step 4: Download and Install Snort Community Rules**
+1. **Generate Test Traffic:**
+   - To ensure Snort is functioning as an IPS, generate traffic that matches rules you’ve configured to drop or reject. For example, try pinging the instance or accessing a service you know should be blocked.
 
-1. **Download Community Rules:**
-   - Run the following commands to download and extract the Snort community rules:
+2. **Monitor Alerts and Actions:**
+   - Monitor Snort’s output to ensure it is detecting and preventing malicious traffic as expected. Alerts should appear in the console if you are using `-A console`, or in the log files if configured.
+
+### Step 5: Automate Snort IPS Startup (Optional)
+
+1. **Create a Systemd Service:**
+   - If you want Snort to start automatically as an IPS, create a systemd service:
      ```bash
-     sudo su
-     cd /usr/local/etc/rules && wget https://www.snort.org/downloads/community/snort3-community-rules.tar.gz
-     tar xzf snort3-community-rules.tar.gz
+     sudo nano /etc/systemd/system/snort-ips.service
      ```
+   - Add the following content:
+     ```ini
+     [Unit]
+     Description=Snort IPS Service
+     After=network.target
 
-2. **Verify the Downloaded Files:**
-   - To verify the downloaded files, run:
+     [Service]
+     ExecStart=/usr/sbin/snort -Q --daq nfq --daq-mode inline -c /etc/snort/snort.conf -i <interface_name>
+     ExecReload=/bin/kill -HUP $MAINPID
+     Restart=on-failure
+
+     [Install]
+     WantedBy=multi-user.target
+     ```
+   - Save and close the file.
+
+2. **Enable and Start the Service:**
+   - Enable the service to start on boot:
      ```bash
-     ls -l snort3-community-rules
+     sudo systemctl enable snort-ips
      ```
-   - You should see output similar to:
-     ```
-     -rw-r--r-- 1 1210 root 7834 Aug 17 20:32 AUTHORS
-     -rw-r--r-- 1 1210 root 15127 Aug 17 20:32 LICENSE
-     -rw-r--r-- 1 1210 root 492722 Aug 17 20:32 sid-msg.map
-     -rw-r--r-- 1 1210 root 1797899 Aug 17 20:32 snort3-community.rules
-     -rw-r--r-- 1 1210 root 21084 Aug 17 20:32 VRT-License.txt
-     ```
-
-#### **Step 5: Configure Snort to Use Community Rules**
-
-1. **Edit the `snort.lua` Configuration File:**
-   - Open the `snort.lua` file again:
+   - Start the service:
      ```bash
-     sudo nano /usr/local/etc/snort/snort.lua
-     ```
-   - Update the `ips` section to include the community rules:
-     ```lua
-     ips =
-     {
-         -- use this to enable decoder and inspector alerts
-         enable_builtin_rules = true,
-         include = RULE_PATH .. "/local.rules",
-         include= RULE_PATH .. "/snort3-community-rules/snort3-community.rules"
-         -- use include for rules files; be sure to set your path
-         -- note that rules files can include other rules files
-         -- (see also related path vars at the top of snort_defaults.lua)
-         variables = default_variables
-     }
+     sudo systemctl start snort-ips
      ```
 
-2. **Save and Exit:**
-   - Save the file and exit nano.
-
-3. **Validate the Configuration:**
-   - Run the following command to ensure the configuration is valid:
+3. **Check the Service Status:**
+   - Verify that the Snort IPS service is running:
      ```bash
-     snort -c /usr/local/etc/snort/snort.lua
+     sudo systemctl status snort-ips
      ```
