@@ -20,7 +20,7 @@
      ```
    - Modify the `index.html` file:
      ```bash
-     echo "COSC55 Final Project" > index.html
+     echo "kysenandmalachaico" > index.html
      ```
    - Start and enable Apache:
      ```bash
