@@ -207,6 +207,12 @@ From there:
 * Turn IPv6 On or Off
 * (Optional) add a description 
 
+## Snort Integration
+
+**Snort as an IDS**
+
+**Snort as an IPS**
+
 **How we recommend using Cloudfront for an enterprise system:**
 
 For our system, we would set up Cloudfront using mostly the default settings, with the only changes being that we enabled the Origin Shield and enabled the WAF (enable security protection toggle) and also toggled monitor mode as on
