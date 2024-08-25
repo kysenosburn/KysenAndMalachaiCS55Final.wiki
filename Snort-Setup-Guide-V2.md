@@ -118,6 +118,6 @@
      ```
    - Trigger the rule by attempting a login with an incorrect password.
 
-## How to Configure Snort as an IPS
+## (Optional) How to Configure Snort as an IPS
 
-**See the official [Snort website](https://snort.org) and documentation for how to set it up as an IPS depending on the version of Snort you have installed on your web servers.**
+**See the [official Snort website](https://snort.org) and documentation for how to set it up as an IPS depending on the version of Snort you have installed on your web servers.**
