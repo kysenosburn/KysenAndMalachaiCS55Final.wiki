@@ -1,10 +1,19 @@
-1. **SSH into Your Instance:**
+### Instruction Set for Setting Up and Testing Snort as an IDS and IPS on an AWS Instance
+
+#### **Step 1: Launch and Prepare the Ubuntu EC2 Instance**
+
+1. **Launch an Ubuntu EC2 Instance:**
+   - **Instance Name:** Include `IDS` in the name to signify its purpose.
+   - **Storage:** Increase the storage capacity from 8GB to 30GB.
+   - **Key Assignment:** Ensure you assign your SSH key so you can access the instance via SSH.
+
+2. **SSH into Your Instance:**
    - Use the following command (replace `yourkey.pem` and `public-ip-server` with your actual key and server IP):
      ```bash
      ssh -i yourkey.pem ubuntu@public-ip-server
      ```
 
-2. **Install and Start Required Services:**
+3. **Install and Start Required Services:**
    - **Apache:**
      ```bash
      sudo apt update
@@ -12,35 +21,34 @@
      sudo systemctl start apache2
      sudo systemctl status apache2
      ```
-     - Navigate to `/var/www/html` and modify the `index.html` to include your name and reference to the COSC55 IDS Lab.
-     - Test connectivity using the public IP of your IDS server from your browser.
 
-   - **VSFTPD (File Transfer Protocol Service):**
+4. **Modify `index.html` in Apache Directory:**
+   - Navigate to `/var/www/html` and modify the `index.html` file:
      ```bash
-     sudo apt install vsftpd
-     sudo systemctl start vsftpd
-     sudo systemctl status vsftpd
-     ```
-
-3. **Default Index File**
-
-Navigate to the default web directory:
-
      cd /var/www/html
-
-     Create and the `index.html` file:
-     ```bash
      sudo nano index.html
      ```
-     Then manually type the contents of your choice inside the file
+   - Include your name and reference to the COSC55 IDS Lab in the `index.html` file.
+   - Save and close the file.
 
-4. **Security Group Configuration:**
+5. **Test Connectivity:**
+   - Test connectivity using the public IP of your IDS server from your browser by navigating to `http://Your_IDS_Server_Public_IP`.
+   - Ensure the modified `index.html` file loads correctly in the browser.
+
+6. **Install and Start VSFTPD (File Transfer Protocol Service):**
+   ```bash
+   sudo apt install vsftpd
+   sudo systemctl start vsftpd
+   sudo systemctl status vsftpd
+   ```
+
+7. **Security Group Configuration:**
    - Update the security group associated with your instance to include the following Inbound Rules:
      - **ICMPv4:** Allow all from `0.0.0.0/0`.
      - **HTTP:** Allow all (if not already allowed).
      - **Custom TCP (Port 21):** Allow all.
 
-5. **Document AWS Information:**
+8. **Document AWS Information:**
    - **Subnet ID and IPv4 CIDR:** Note these from your instance details.
    - **Private and Public IP Addresses:** Document both for use in configuration and rules.
 
@@ -222,4 +230,16 @@ Navigate to the default web directory:
    - Enable the service to start on boot:
      ```bash
      sudo systemctl enable snort-ips
-    
+     ```
+   - Start the service:
+     ```bash
+     sudo systemctl start snort-ips
+     ```
+
+3. **Check the Service Status:**
+   - Verify that the Snort IPS service is running:
+     ```bash
+     sudo systemctl status snort-ips
+     ```
+
+This structured instruction set provides a comprehensive guide to setting up Snort as both an IDS and an IPS on your AWS instance, with clearly defined steps and subsections to facilitate easy implementation and testing.
