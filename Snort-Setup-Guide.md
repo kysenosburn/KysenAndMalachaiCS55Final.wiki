@@ -20,7 +20,7 @@
      ```
    - Modify the `index.html` file:
      ```bash
-     echo "COSC55 IDS Lab - Your Name(s)" > index.html
+     echo "COSC55 Final Project" > index.html
      ```
    - Start and enable Apache:
      ```bash
