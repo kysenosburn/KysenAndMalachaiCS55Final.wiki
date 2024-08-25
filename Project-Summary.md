@@ -33,13 +33,13 @@ The primary objective of this project is to design and implement a secure web in
 
 ### Use Cases
 
-1. **Scenario 1: Defending Against a DDoS Attack**
+**Scenario 1: Defending Against a DDoS Attack**
    - In this scenario, an attacker attempts to overwhelm the web server with a high volume of HTTP requests. CloudFlare detects and mitigates the DDoS attack, while the ELB distributes legitimate traffic across EC2 instances, maintaining service availability.
 
-2. **Scenario 2: Protecting Against SQL Injection**
+**Scenario 2: Protecting Against SQL Injection**
    - An attacker tries to exploit a SQL injection vulnerability by inserting malicious code into a login form. AWS WAF intercepts and blocks the malicious request, preventing unauthorized access to the application’s database.
 
-3. **Scenario 3: Secure Data Lifecycle Management**
+**Scenario 3: Secure Data Lifecycle Management**
    - As user data ages, it is automatically transitioned from an S3 bucket to Glacier storage based on lifecycle rules. This process ensures data is archived securely and cost-effectively, while still being retrievable when needed.
 
 ### Example Implementation
