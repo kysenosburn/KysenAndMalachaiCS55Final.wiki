@@ -1,3 +1,5 @@
+[Table of Contents](https://github.com/kysenosburn/KysenAndMalachaiCS55Final/wiki/Table-of-Contents)
+
 ### System Digram
 
 ![COSC55 Milestone 2 Diagram](https://github.com/user-attachments/assets/5158d39c-14f6-4827-895c-07925c0c2257)
