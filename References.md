@@ -1,3 +1,5 @@
+[Table of Contents](https://github.com/kysenosburn/KysenAndMalachaiCS55Final/wiki/Table-of-Contents)
+
 ## Key Resources
 
 - **AWS Security Best Practices**: Utilize AWS’s official documentation and whitepapers on security best practices, particularly focusing on network security, encryption, and compliance.  
