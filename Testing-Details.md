@@ -1,3 +1,5 @@
+[Table of Contents](https://github.com/kysenosburn/KysenAndMalachaiCS55Final/wiki/Table-of-Contents)
+
 ## Screenshots showing that services are running
 
 ### VPC
