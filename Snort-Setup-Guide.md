@@ -32,6 +32,8 @@
      ```
    - Test connectivity by entering your instance's public IP in a web browser.
 
+<img width="1512" alt="Screenshot 2024-08-25 at 1 14 16 PM" src="https://github.com/user-attachments/assets/cf931c88-862c-4b00-9d88-c97be9a39374">
+
 2. **Install VSFTPD (FTP Service)**:
    ```bash
    sudo yum install vsftpd -y
