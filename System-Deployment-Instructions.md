@@ -31,11 +31,9 @@ For our system, we created a VPC with the “VPC and more” option enabled and 
 
 You will create four types of EC2 servers: web servers, user data storage servers, user request processing servers, and security servers. 
 
-First, to set up a web server, access your AWS account and navigate to the EC2 Dashboard. Launch an instance. It may be helpful to give it a name that identifies it as the web server.  Select Amazon Linux as your AMI (Fig. 1.1), as we will be utilizing the LAMP stack to create our web server. 
+First, to set up a web server, access your AWS account and navigate to the EC2 Dashboard. Launch an instance. It may be helpful to give it a name that identifies it as the web server.  Select Ubuntu as your AMI (Fig. 1.1), as we will be utilizing the LAMP stack to create our web server. 
 
-
-![Screenshot 2024-08-18 171244](https://github.com/user-attachments/assets/713aab9c-a420-43a8-ba4d-85423e54fa06)
-
+<img width="869" alt="Screenshot 2024-08-25 at 6 07 51 PM" src="https://github.com/user-attachments/assets/853f0389-d6cb-45d1-948f-57e63c276a2c">
 
 _Fig. 1.1_
 
