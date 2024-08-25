@@ -1,4 +1,4 @@
-### Instruction Set for Setting Up and Testing Snort as an IDS and IPS on an AWS Instance
+## Setting up Snort as an IDS
 
 #### **Step 1: Launch and Prepare the Ubuntu EC2 Instance**
 
@@ -118,10 +118,136 @@
      ```
    - Trigger the rule by attempting a login with an incorrect password.
 
-#### **Step 4: Configure Snort for IPS Mode**
+## How to Configure Snort as an IPS
 
-1. **Switch to Snort Directory:**
+### Prerequisite: 
+ **Switch to Snort Directory:**
    - Ensure you are in the Snort configuration directory:
      ```bash
      cd /etc/snort
      ```
+#### **Step 1: Enable Decoder and Inspector Alerts**
+
+1. **Edit the `snort.lua` Configuration File:**
+   - Open the `snort.lua` file using nano:
+     ```bash
+     sudo nano /usr/local/etc/snort/snort.lua
+     ```
+   - Locate the `ips` section at around line 182. Uncomment the `enable_builtin_rules=true` line and enable your local rules by modifying the `ips` section as follows:
+     ```lua
+     ips =
+     {
+         -- use this to enable decoder and inspector alerts
+         enable_builtin_rules = true,
+         include = RULE_PATH .. "/local.rules",
+         -- use include for rules files; be sure to set your path
+         -- note that rules files can include other rules files
+         -- (see also related path vars at the top of snort_defaults.lua)
+         variables = default_variables
+     }
+     ```
+
+2. **Save and Exit:**
+   - After making the changes, save the file and exit nano.
+
+#### **Step 2: Verify Snort Configuration**
+
+1. **Validate the Configuration:**
+   - Run the following command to verify that the `snort.lua` configuration is correct:
+     ```bash
+     snort -c /usr/local/etc/snort/snort.lua
+     ```
+
+#### **Step 3: Run Snort in IPS Mode**
+
+1. **Start Snort in IPS Mode:**
+   - Use the following command to start Snort as an IPS:
+     ```bash
+     sudo snort -c /usr/local/etc/snort/snort.lua -i ens18 -A alert_fast -s 65535 -k none
+     ```
+   - The `-i ens18` specifies the network interface to listen on. Replace `ens18` with your actual interface name if different.
+
+2. **Test the Setup:**
+   - Ping the Snort interface from another computer. If everything is set up correctly, Snort should generate alerts, which will be displayed on the console.
+
+#### **Step 4: Download and Install Snort Community Rules**
+
+1. **Download Community Rules:**
+   - Run the following commands to download and extract the Snort community rules:
+     ```bash
+     sudo su
+     cd /usr/local/etc/rules && wget https://www.snort.org/downloads/community/snort3-community-rules.tar.gz
+     tar xzf snort3-community-rules.tar.gz
+     ```
+
+2. **Verify the Downloaded Files:**
+   - To verify the downloaded files, run:
+     ```bash
+     ls -l snort3-community-rules
+     ```
+   - You should see output similar to:
+     ```
+     -rw-r--r-- 1 1210 root 7834 Aug 17 20:32 AUTHORS
+     -rw-r--r-- 1 1210 root 15127 Aug 17 20:32 LICENSE
+     -rw-r--r-- 1 1210 root 492722 Aug 17 20:32 sid-msg.map
+     -rw-r--r-- 1 1210 root 1797899 Aug 17 20:32 snort3-community.rules
+     -rw-r--r-- 1 1210 root 21084 Aug 17 20:32 VRT-License.txt
+     ```
+
+#### **Step 5: Configure Snort to Use Community Rules**
+
+1. **Edit the `snort.lua` Configuration File:**
+   - Open the `snort.lua` file again:
+     ```bash
+     sudo nano /usr/local/etc/snort/snort.lua
+     ```
+   - Update the `ips` section to include the community rules:
+     ```lua
+     ips =
+     {
+         -- use this to enable decoder and inspector alerts
+         enable_builtin_rules = true,
+         include = RULE_PATH .. "/local.rules",
+         include= RULE_PATH .. "/snort3-community-rules/snort3-community.rules"
+         -- use include for rules files; be sure to set your path
+         -- note that rules files can include other rules files
+         -- (see also related path vars at the top of snort_defaults.lua)
+         variables = default_variables
+     }
+     ```
+
+2. **Save and Exit:**
+   - Save the file and exit nano.
+
+3. **Validate the Configuration:**
+   - Run the following command to ensure the configuration is valid:
+     ```bash
+     snort -c /usr/local/etc/snort/snort.lua
+     ```
+
+#### **Step 6: Download and Install Registered Snort Rules (Optional)**
+
+1. **Register on the Snort Website:**
+   - Visit [Snort.org](https://snort.org/users/sign_up) and create an account.
+
+2. **Obtain Oinkcode:**
+   - After logging in, navigate to the Oinkcode menu to retrieve your unique Oinkcode.
+
+3. **Download Registered Rules:**
+   - Use the following command to download the latest registered ruleset, replacing `oinkcode` with your actual Oinkcode:
+     ```bash
+     wget https://www.snort.org/downloads/registered/snortrules-snapshot-31350.tar.gz?oinkcode=oinkcode -O snortrules-snapshot-31350.tar.gz
+     ```
+
+4. **Extract the Rules:**
+   - Extract the downloaded rules to the Snort rules directory:
+     ```bash
+     sudo tar -xvf ~/snortrules-snapshot-31350.tar.gz -C /usr/local/etc/rules/
+     ```
+
+5. **View Registered Rules:**
+   - To view the installed rules, run:
+     ```bash
+     ls /usr/local/etc/rules/so_rules/
+     ```
+   - The output should show various rule files categorized by type, such as `browser-chrome.rules`, `file-office.rules`, `malware-cnc.rules`, etc.
