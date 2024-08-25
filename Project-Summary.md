@@ -44,13 +44,65 @@ The primary objective of this project is to design and implement a secure web in
 
 ### Example Code Snippets
 
-```bash
-# Sample command to create a secure VPC in AWS
-aws ec2 create-vpc --cidr-block 10.0.0.0/16 --region us-west-2
+Here's the revised section with only the selected code snippets:
 
-# Snort configuration snippet for IPS
-alert icmp any any -> any any (msg:"ICMP test detected"; sid:1000001; rev:1;)
-```
+### Relevant Code Snippets
+
+1. **Creating an S3 Bucket:**
+   ```bash
+   # Command to create an S3 bucket for storing user data
+   aws s3api create-bucket --bucket my-user-data-bucket --region us-west-2 --create-bucket-configuration LocationConstraint=us-west-2
+
+   # Applying default encryption to the S3 bucket
+   aws s3api put-bucket-encryption --bucket my-user-data-bucket --server-side-encryption-configuration '{"Rules":[{"ApplyServerSideEncryptionByDefault":{"SSEAlgorithm":"AES256"}}]}'
+   ```
+
+2. **Configuring EC2 Security Groups:**
+   ```bash
+   # Creating a security group for the web server
+   aws ec2 create-security-group --group-name WebServerSG --description "Security group for web server" --vpc-id vpc-12345678
+
+   # Adding rules to allow HTTP, HTTPS, and SSH traffic
+   aws ec2 authorize-security-group-ingress --group-id sg-12345678 --protocol tcp --port 80 --cidr 0.0.0.0/0
+   aws ec2 authorize-security-group-ingress --group-id sg-12345678 --protocol tcp --port 443 --cidr 0.0.0.0/0
+   aws ec2 authorize-security-group-ingress --group-id sg-12345678 --protocol tcp --port 22 --cidr 203.0.113.0/24  # Replace with your IP range
+   ```
+
+3. **Setting Up an Elastic Load Balancer (ELB):**
+   ```bash
+   # Create a target group for the ELB
+   aws elbv2 create-target-group --name my-targets --protocol HTTP --port 80 --vpc-id vpc-12345678
+
+   # Register EC2 instances with the target group
+   aws elbv2 register-targets --target-group-arn arn:aws:elasticloadbalancing:us-west-2:123456789012:targetgroup/my-targets/1234567890123456 --targets Id=i-1234567890abcdef0 Id=i-0abcdef1234567890
+
+   # Create an Application Load Balancer
+   aws elbv2 create-load-balancer --name my-load-balancer --subnets subnet-12345678 subnet-87654321 --security-groups sg-12345678
+
+   # Create a listener for the ELB
+   aws elbv2 create-listener --load-balancer-arn arn:aws:elasticloadbalancing:us-west-2:123456789012:loadbalancer/app/my-load-balancer/50dc6c495c0c9188 --protocol HTTP --port 80 --default-actions Type=forward,TargetGroupArn=arn:aws:elasticloadbalancing:us-west-2:123456789012:targetgroup/my-targets/1234567890123456
+   ```
+
+4. **Snort Configuration Example:**
+   ```bash
+   # Example Snort rule to detect and alert on a TCP SYN flood (DDoS attack)
+   alert tcp any any -> any any (msg:"Possible SYN flood detected"; flags:S; threshold:type threshold, track by_src, count 20, seconds 10; sid:1000002; rev:1;)
+
+   # Snort rule to detect SQL injection attempts
+   alert tcp any any -> any 80 (msg:"SQL Injection Attempt"; content:"select"; nocase; http_uri; content:"from"; nocase; http_uri; pcre:"/(\%27)|(\')|(\-\-)|(\%23)|(#)/i"; sid:1000003; rev:1;)
+   ```
+
+5. **Creating a VPC with Subnets:**
+   ```bash
+   # Create a VPC
+   aws ec2 create-vpc --cidr-block 10.0.0.0/16 --tag-specifications 'ResourceType=vpc,Tags=[{Key=Name,Value=MyVPC}]'
+
+   # Create a public subnet
+   aws ec2 create-subnet --vpc-id vpc-12345678 --cidr-block 10.0.1.0/24 --availability-zone us-west-2a --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=PublicSubnet}]'
+
+   # Create a private subnet
+   aws ec2 create-subnet --vpc-id vpc-12345678 --cidr-block 10.0.2.0/24 --availability-zone us-west-2b --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=PrivateSubnet}]'
+   ```
 
 ### Relevant Screenshots
 
