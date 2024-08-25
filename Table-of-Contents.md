@@ -1,3 +1,5 @@
+[Table of Contents](https://github.com/kysenosburn/KysenAndMalachaiCS55Final/wiki/Table-of-Contents)
+
 You can link to each page in your Wiki using Markdown. GitHub Wiki pages are automatically assigned URLs based on their titles. The format is [Link Text](Page-Name), where Page-Name is the title of the page with spaces replaced by hyphens.
 
 [Project Summary](https://github.com/kysenosburn/KysenAndMalachaiCS55Final/wiki/Project-Summary)
