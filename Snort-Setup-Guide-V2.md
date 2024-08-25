@@ -120,12 +120,71 @@
 
 ## How to Configure Snort as an IPS
 
-### Prerequisite: 
+## Prerequisites: 
+
  **Switch to Snort Directory:**
    - Ensure you are in the Snort configuration directory:
      ```bash
      cd /etc/snort
      ```
+To download the default configuration files for Snort directly from your terminal, you can follow these steps:
+
+### Identify Your Snort Version
+
+1. **Check the Installed Snort Version:**
+   - First, find out which version of Snort is installed on your system:
+     ```bash
+     snort -V
+     ```
+   - This will output the version number, which you will need to download the correct configuration files.
+
+### Download the Default Configuration Files
+
+1. **Download Configuration Files from the Snort Website:**
+   - Visit the Snort website using `wget` or `curl` to download the configuration files. You'll need to know the correct URL for your Snort version.
+   - For Snort 2.x:
+     ```bash
+     wget https://www.snort.org/downloads/snort/snort-2.9.x.x.tar.gz
+     ```
+   - For Snort 3.x:
+     ```bash
+     wget https://www.snort.org/downloads/snort/snort-3.x.x.tar.gz
+     ```
+   - Replace `x.x.x` with your specific Snort version.
+
+2. **Extract the Configuration Files:**
+   - Once the tarball is downloaded, extract it to access the configuration files:
+     ```bash
+     tar -xzf snort-2.9.x.x.tar.gz
+     ```
+   - Navigate to the extracted directory:
+     ```bash
+     cd snort-2.9.x.x/etc/
+     ```
+
+3. **Copy the Configuration Files:**
+   - Copy the necessary configuration files to the appropriate directory, such as `/usr/local/etc/snort/`:
+     ```bash
+     sudo mkdir -p /usr/local/etc/snort
+     sudo cp * /usr/local/etc/snort/
+     ```
+
+### Verify and Edit the Configuration Files
+
+1. **Edit the `snort.lua` or `snort.conf` File:**
+   - Use a text editor like nano to edit the configuration file as needed:
+     ```bash
+     sudo nano /usr/local/etc/snort/snort.conf  # or snort.lua for Snort 3.x
+     ```
+
+2. **Validate the Configuration:**
+   - Once the configuration file is set up, validate the setup with:
+     ```bash
+     snort -c /usr/local/etc/snort/snort.conf
+     ```
+
+By following these steps, you can download, extract, and configure the Snort default configuration files directly from your terminal.
+
 #### **Step 1: Enable Decoder and Inspector Alerts**
 
 1. **Edit the `snort.lua` Configuration File:**
@@ -224,30 +283,3 @@
      ```bash
      snort -c /usr/local/etc/snort/snort.lua
      ```
-
-#### **Step 6: Download and Install Registered Snort Rules (Optional)**
-
-1. **Register on the Snort Website:**
-   - Visit [Snort.org](https://snort.org/users/sign_up) and create an account.
-
-2. **Obtain Oinkcode:**
-   - After logging in, navigate to the Oinkcode menu to retrieve your unique Oinkcode.
-
-3. **Download Registered Rules:**
-   - Use the following command to download the latest registered ruleset, replacing `oinkcode` with your actual Oinkcode:
-     ```bash
-     wget https://www.snort.org/downloads/registered/snortrules-snapshot-31350.tar.gz?oinkcode=oinkcode -O snortrules-snapshot-31350.tar.gz
-     ```
-
-4. **Extract the Rules:**
-   - Extract the downloaded rules to the Snort rules directory:
-     ```bash
-     sudo tar -xvf ~/snortrules-snapshot-31350.tar.gz -C /usr/local/etc/rules/
-     ```
-
-5. **View Registered Rules:**
-   - To view the installed rules, run:
-     ```bash
-     ls /usr/local/etc/rules/so_rules/
-     ```
-   - The output should show various rule files categorized by type, such as `browser-chrome.rules`, `file-office.rules`, `malware-cnc.rules`, etc.
