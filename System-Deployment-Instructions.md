@@ -63,9 +63,9 @@ If you have a trusted security group that you have used in the past, use that. O
 
 Launch this instance. Later on, you will configure this to be your web server. 
 
-Your backend servers will also use the Amazon Linux AMI and the VPC that you created. You can use the same key-pair you used to set up your web server. Your backend servers will not be accepting web traffic, so they will use a different security group. Create a new security group, as you did with the web server, but do not allow HTTP and HTTPS traffic. Allow SSH traffic from anywhere. Alternatively, you can use a security group you have used in the past that only allows SSH traffic.
+Your backend servers will also use the Amazon Ubuntu AMI and the Linux VPC that you created. You can use the same key-pair you used to set up your web server. Your backend servers will not be accepting web traffic, so they will use a different security group. Create a new security group, as you did with the web server, but do not allow HTTP and HTTPS traffic. Allow SSH traffic from anywhere. Alternatively, you can use a security group you have used in the past that only allows SSH traffic.
 
-Our paradigm defines three types of backend servers: one to store user data, one to process user requests, and one to handle security operations. Depending on the needs of your site, you can create multiple instances of each type. For a basic setup, we will only create one of each type. You should now have one Linux instance ready to be used as the web server and three Linux instances ready to be used for backend operations. 
+Our paradigm defines three types of backend servers: one to store user data, one to process user requests, and one to handle security operations. Depending on the needs of your site, you can create multiple instances of each type. For a basic setup, we will only create one of each type. You should now have one Ubuntu instance ready to be used as the web server and three Ubuntu instances ready to be used for backend operations. 
 
 
 ## Setting up Elastic Load Balancer (ELB)
