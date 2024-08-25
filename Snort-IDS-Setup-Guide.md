@@ -77,6 +77,10 @@
      ```
    - Generate ICMP traffic by pinging your IDS server from another instance or directly from your laptop.
 
+Screenshot of ICMP Alerts: 
+
+<img width="426" alt="image" src="https://github.com/user-attachments/assets/89f78524-4e81-4310-8a18-c8f417a26e75">
+
 #### 4. **Additional Custom Rules**
    4.1 **HTTP Connection Rule:**
    - Add a rule to detect HTTP connections to the Apache server:
@@ -84,15 +88,13 @@
      alert tcp any any -> <Your_IDS-Server_Private_IP> 80 (msg:"Remote HTTP Connection to Apache - <YourName(s)>"; sid:1000002; rev:1; classtype:COSC55-event;)
      ```
 
+Screenshot of HTTP Alerts:
+
+<img width="468" alt="image" src="https://github.com/user-attachments/assets/ec483d2e-af71-41f4-9074-dedce57ba301">
+
+
    4.2 **Failed FTP Login Rule:**
    - Create a rule for failed FTP login attempts:
      ```bash
      alert tcp <Your_IDS-Server_Private_IP> 21 -> any any (msg:"Failed FTP Login - <YourName(s)>"; content:"530 Login incorrect"; sid:1000003; rev:1; classtype:COSC55-event;)
      ```
-
-#### 6. **Visual Examples**
-- **Screenshots from the Lab:**
-   - **ICMP Alerts:** Place a screenshot of the ICMP alerts triggered by the custom ICMP rule in section 3.3. Refer to Screenshot 1 from the CS 55 Class Lab 4-2.pdf file [oai_citation:4,CS 55 Class Lab 4-2.pdf](file-service://file-P1m7RiKrbbiDWIDAGCjxfciS).
-   - **HTTP Alerts:** Add a screenshot showing HTTP alerts triggered by the HTTP rule in section 4.1. Refer to the relevant section from the CS 55 Class Lab 4-2.pdf file [oai_citation:3,CS 55 Class Lab 4-2.pdf](file-service://file-P1m7RiKrbbiDWIDAGCjxfciS).
-   - **FTP Alerts:** Include a screenshot of the custom alert for failed FTP login attempts in section 4.2. This can also be referenced from the CS 55 Class Lab 4-2.pdf file [oai_citation:2,CS 55 Class Lab 4-2.pdf](file-service://file-P1m7RiKrbbiDWIDAGCjxfciS).
-   - **Web Attacks:** Screenshots of alerts from the web-attacks.rules category can be added after testing in section 5. Refer to the instructions from the CS 55 Class Lab 4-2.pdf file [oai_citation:1,CS 55 Class Lab 4-2.pdf](file-service://file-P1m7RiKrbbiDWIDAGCjxfciS).
