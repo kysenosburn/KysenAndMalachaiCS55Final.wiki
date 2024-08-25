@@ -1,23 +1,21 @@
 You can link to each page in your Wiki using Markdown. GitHub Wiki pages are automatically assigned URLs based on their titles. The format is [Link Text](Page-Name), where Page-Name is the title of the page with spaces replaced by hyphens.
 
-[Link Text](Page-Name)
+[Project Summary](Project Summary)
 
-[Link Text](Page-Name)
+[Security Issues Addressed](Page-Name)
 
-[Link Text](Page-Name)
+[Security Protocols Overview](Page-Name)
 
-[Link Text](Page-Name)
+[System Overview](Page-Name)
 
-[Link Text](Page-Name)
+[System Build Plan](Page-Name)
 
-[Link Text](Page-Name)
+[System Deployment Instructions](Page-Name)
 
-[Link Text](Page-Name)
+[Snort Setup Guide](Page-Name)
 
-[Link Text](Page-Name)
+[Testing Details](Page-Name)
 
-[Link Text](Page-Name)
+[Reflections](Page-Name)
 
-[Link Text](Page-Name)
-
-[Link Text](Page-Name)
+[References](Page-Name)
