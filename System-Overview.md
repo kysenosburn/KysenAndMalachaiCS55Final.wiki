@@ -20,10 +20,10 @@ S3 Buckets use Cloud Service managed keys
 
 **3. EC2 Instance Setup**
 
-Create an EC2 Linux instance with Apache downloaded to serve as the web server
+Create an EC2 Ubuntu instance with Apache downloaded to serve as the web server
 Create security group for web server
 Take any IP address, but restrict to port 80, and restrict SSH port to 22
-Create three EC2 Linux instances as backend servers
+Create three EC2 Ubuntu instances as backend servers
 Create a strict security group for backend servers
 Only allow IP addresses of dedicated IT computers. SSH keys live on those IT computers
 
