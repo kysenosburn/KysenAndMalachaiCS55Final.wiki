@@ -8,8 +8,6 @@ We intend for our solution to be used to protect a medium-sized business's (60-8
 + AWS Web Application Firewall
 + AWS Elastic Load Balancer
 
-**Problem Statement**
-
 **Problem Statement:**
 
 In today's digital landscape, web infrastructures are increasingly vulnerable to a variety of cyber threats, including Distributed Denial of Service (DDoS) attacks, SQL injections, and various web exploits. These attacks can lead to significant downtime, data breaches, and loss of business reputation. Businesses operating online require robust security measures to protect their web applications, sensitive data, and ensure continuous availability of their services. However, many organizations struggle to implement a comprehensive, layered security framework that can effectively defend against these threats while maintaining performance and scalability.
