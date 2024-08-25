@@ -1,3 +1,5 @@
+[Table of Contents](https://github.com/kysenosburn/KysenAndMalachaiCS55Final/wiki/Table-of-Contents)
+
 ## Setting up Snort as an IDS
 
 #### **Step 1: Launch and Prepare the Ubuntu EC2 Instance**
