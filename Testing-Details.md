@@ -33,8 +33,10 @@ Successful transfer of data (the “kysenandmalachaico_secretRecipe” file) bet
 
 ### Snort IDS Detecting Suspicious Activity 
 
+**Alert for Failed FTP Login**
 <img width="399" alt="image" src="https://github.com/user-attachments/assets/d3313285-aa3e-44c5-a0ad-7ca4e7139ad4">
 
+**Alerts from web-attacks.rules***
 <img width="397" alt="image" src="https://github.com/user-attachments/assets/9c667b56-9dc6-4b42-91fe-2be4a886cffd">
 
 
