@@ -22,13 +22,24 @@
      sudo systemctl status vsftpd
      ```
 
-3. **Security Group Configuration:**
+3. **Default Index File**
+
+Navigate to the default web directory:
+
+cd /var/www/html
+Create and the index.html file:
+    ```bash
+     sudo nano index.html
+     ```
+     Then manually type the contents of your choice inside the file
+
+4. **Security Group Configuration:**
    - Update the security group associated with your instance to include the following Inbound Rules:
      - **ICMPv4:** Allow all from `0.0.0.0/0`.
      - **HTTP:** Allow all (if not already allowed).
      - **Custom TCP (Port 21):** Allow all.
 
-4. **Document AWS Information:**
+5. **Document AWS Information:**
    - **Subnet ID and IPv4 CIDR:** Note these from your instance details.
    - **Private and Public IP Addresses:** Document both for use in configuration and rules.
 
