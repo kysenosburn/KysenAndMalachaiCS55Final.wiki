@@ -120,6 +120,8 @@
 
 ## How to Configure Snort as an IPS
 
+**See the official Snort website and documentation for how to set it up as an IPS depending on the version of Snort you have installed on your web servers**
+
 ### Step 1: Prepare Your Network for Snort IPS Mode
 
 1. **Enable NFQUEUE Support:**
