@@ -1,6 +1,4 @@
-### Project Summary
-
-**Project Title:** Secure Web Infrastructure for Medium-Sized Businesses
+### Secure Web Infrastructure for Medium-Sized Businesses
 
 **Objective:**  
 The primary objective of this project is to design and implement a secure web infrastructure capable of protecting a medium-sized business's web applications from common cyber threats, including Distributed Denial of Service (DDoS) attacks, SQL injections, and various web exploits. Our solution leverages Amazon Web Services (AWS) to provide robust security, scalability, and performance.
