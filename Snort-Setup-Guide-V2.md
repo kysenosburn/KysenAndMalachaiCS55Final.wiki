@@ -28,9 +28,11 @@ Navigate to the default web directory:
 
 cd /var/www/html
 Create and the index.html file:
+
     ```bash
      sudo nano index.html
      ```
+
      Then manually type the contents of your choice inside the file
 
 4. **Security Group Configuration:**
