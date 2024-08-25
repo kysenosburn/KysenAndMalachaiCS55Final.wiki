@@ -18,10 +18,12 @@
      ```bash
      cd /var/www/html
      ```
-   - Modify the `index.html` file:
+   - Create and the `index.html` file:
      ```bash
-     echo "kysenandmalachaico" > index.html
+     sudo nano index.html
      ```
+     Then manually type the contents of your choice inside the file
+
    - Start and enable Apache:
      ```bash
      sudo systemctl start httpd
