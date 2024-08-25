@@ -3,8 +3,6 @@
 #### 1. **Pre-Lab Setup**
    1.1 **Launch an Ubuntu EC2 Instance:**
    - Create a new Ubuntu EC2 instance.
-   - Name it with "IDS" to denote it as your IDS Server.
-   - Increase the storage capacity from the default 8GB to 30GB.
    - Ensure you assign your key pair for SSH access.
 
    1.2 **Set Up the Instance:**
