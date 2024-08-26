@@ -42,6 +42,3 @@ Successful transfer of data (the “kysenandmalachaico_secretRecipe” file) bet
 **Alerts from web-attacks.rules**
 
 <img width="397" alt="image" src="https://github.com/user-attachments/assets/9c667b56-9dc6-4b42-91fe-2be4a886cffd">
-
-
-### Snort IPS Blocking Suspicious Activity
